@@ -3,42 +3,38 @@ name: Teste CI - Cypress
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
+
+permissions:
+  contents: write
 
 jobs:
   build:
-
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
-    - name: Use Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: 18
-        cache: 'npm'
-    - name: Instalar Dependências
-      run: npm install
+      - name: Baixar repositório
+        uses: actions/checkout@v4
 
-    - name: Rodar cypress testes
-      run: npm test
-    
-    - name: Gerar Relatório de Testes
-      run: npm run report:generate
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
 
-    - name: Publicar relatório no GH Pages  
-      uses: peaceiris/actions-gh-pages@v4
-      with:
-        github_token: ${{ secrets.GITHUB_TOKEN }}
-        publish_dir: ./public
-jobs:       
-  build:
-    runs-on: ubuntu-latest
+      - name: Instalar dependências
+        run: npm ci
 
-    # este código aqui
-    permissions:
-      contents: write
-    # este código aqui
-﻿
-    steps:
-    - uses: actions/checkout@v4
+      - name: Executar testes Cypress
+        run: npm test
+
+      - name: Gerar relatório Allure
+        if: always()
+        run: npx allure generate allure-results --clean -o allure-report
+
+      - name: Publicar relatório no GitHub Pages
+        if: always()
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./allure-report
