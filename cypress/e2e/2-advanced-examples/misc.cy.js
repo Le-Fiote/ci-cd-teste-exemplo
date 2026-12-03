@@ -48,8 +48,9 @@ context('Misc', () => {
       cy.exec(`cat ${Cypress.config('configFile')}`)
         .its('stderr').should('be.empty')
 
-      cy.exec('pwd')
-        .its('code').should('eq', 0)
+      cy.exec('pwd').then((result) => {
+        expect(result.stdout).to.not.be.empty
+      })
     }
   })
 
@@ -76,8 +77,8 @@ context('Misc', () => {
         scale: false,
         disableTimersAndAnimations: true,
         screenshotOnRunFailure: true,
-        onBeforeScreenshot () { },
-        onAfterScreenshot () { },
+        onBeforeScreenshot() { },
+        onAfterScreenshot() { },
       })
     })
   })
