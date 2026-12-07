@@ -1,0 +1,1 @@
+{"id":"3799b6025d0fa8510ac1ac13f197d4f6.d41d8cd98f00b204e9800998ecf8427e","fullName":"ci-cd-teste-exemplo:cypress/e2e/3-testes-paralelos/network_requests.cy.js#Network Requests cy.request() - pass result to the second request","name":"cy.request() - pass result to the second request","status":"passed","testResultsByEnv":{"default":"16e53e683b76c0b8ab146e7601577737"}}

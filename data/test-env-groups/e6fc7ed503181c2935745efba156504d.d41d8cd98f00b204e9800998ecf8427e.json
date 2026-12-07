@@ -1,0 +1,1 @@
+{"id":"e6fc7ed503181c2935745efba156504d.d41d8cd98f00b204e9800998ecf8427e","fullName":"ci-cd-teste-exemplo:cypress/e2e/3-testes-paralelos/network_requests.cy.js#Network Requests cy.intercept() - route responses to matching requests","name":"cy.intercept() - route responses to matching requests","status":"passed","testResultsByEnv":{"default":"9656c7e8125f4ee32de486a62be02590"}}

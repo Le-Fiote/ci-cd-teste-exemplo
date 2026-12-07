@@ -1,0 +1,1 @@
+{"id":"48d68142e5d29b0c5f97ad9d0dfee1b1.d41d8cd98f00b204e9800998ecf8427e","fullName":"ci-cd-teste-exemplo:cypress/e2e/3-testes-paralelos/network_requests.cy.js#Network Requests cy.request() - verify response using BDD syntax","name":"cy.request() - verify response using BDD syntax","status":"passed","testResultsByEnv":{"default":"53a58b2b9ae6768281d601b3f64e58f1"}}
